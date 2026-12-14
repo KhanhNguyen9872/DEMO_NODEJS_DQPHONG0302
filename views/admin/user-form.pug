@@ -1,0 +1,35 @@
+extends ../layout
+
+block content
+  h1.h3.mb-3= title
+
+  if error
+    p.alert.alert-danger(role='alert')= error
+
+  form(action=action method='post')
+    .mb-3
+      label.form-label(for='name') Họ tên
+      input#name.form-control(
+        type='text' name='name' value=data.name
+        required maxlength='80' autocomplete='name'
+      )
+    .mb-3
+      label.form-label(for='email') Email
+      input#email.form-control(
+        type='email' name='email' value=data.email
+        required autocomplete='email'
+      )
+    .mb-3
+      label.form-label(for='password')= isEdit ? 'Mật khẩu mới' : 'Mật khẩu'
+      input#password.form-control(
+        type='password' name='password'
+        required=!isEdit minlength='8'
+        autocomplete='new-password'
+      )
+      if isEdit
+        p.form-text Để trống nếu muốn giữ mật khẩu hiện tại.
+      p.form-text Mật khẩu từ 8 ký tự và tối đa 72 byte UTF-8.
+
+    p.text-secondary Vai trò của tài khoản được quản lý ở đây là user.
+    button.btn.btn-primary.me-2(type='submit')= isEdit ? 'Lưu thay đổi' : 'Thêm user'
+    a.btn.btn-outline-secondary(href='/admin/users') Hủy

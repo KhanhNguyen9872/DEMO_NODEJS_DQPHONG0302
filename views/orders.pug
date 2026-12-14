@@ -1,0 +1,18 @@
+extends layout
+
+block content
+    h1 Đơn hàng của tôi
+    p
+        a(href="/book") Chọn sách
+        |  · 
+        a(href="/cart") Giỏ hàng
+    if orders.length
+        ul.list-group
+            each order in orders
+                li.list-group-item
+                    a(href='/orders/' + order._id)= String(order._id)
+                    p.mb-0
+                        | #{order.total.toLocaleString('vi-VN')} đ
+                        span.badge-status.ms-2(class=order.status)= labels[order.status] || order.status
+    else
+        p Bạn chưa có đơn hàng nào.

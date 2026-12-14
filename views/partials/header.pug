@@ -1,0 +1,60 @@
+- const viewer = typeof user !== 'undefined' && user ? user : null
+- const currentPage = typeof activePage !== 'undefined' ? activePage : ''
+header
+    nav.navbar.navbar-expand-lg.site-navbar(aria-label="Điều hướng chính")
+        .container
+            a.navbar-brand(href="/" aria-label="LinhKien.vn - Trang chủ")
+                span.brand-mark
+                    i.bi.bi-cpu(aria-hidden="true")
+                span
+                    | LinhKien
+                    span.brand-dot .vn
+
+            button.navbar-toggler(
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#siteNavbar"
+                aria-controls="siteNavbar"
+                aria-expanded="false"
+                aria-label="Mở menu điều hướng"
+            )
+                span.navbar-toggler-icon
+
+            #siteNavbar.collapse.navbar-collapse
+                ul.navbar-nav.ms-auto.align-items-lg-center.gap-lg-1
+                    li.nav-item
+                        a#nav-books.nav-link(href="/book" class=currentPage === 'books' ? 'active' : '' aria-current=currentPage === 'books' ? 'page' : undefined)
+                            i.bi.bi-book.me-2(aria-hidden="true")
+                            | Sách
+                    li.nav-item
+                        a.nav-link(href="/products")
+                            i.bi.bi-grid.me-2(aria-hidden="true")
+                            | Sản phẩm
+                    li.nav-item
+                        a.nav-link(href="/about")
+                            i.bi.bi-info-circle.me-2(aria-hidden="true")
+                            | Giới thiệu
+                    li.nav-item
+                        a.nav-link.cart-link(href="/cart" aria-label="Giỏ hàng")
+                            i.bi.bi-cart3(aria-hidden="true")
+                            span.d-lg-none.ms-2 Giỏ hàng
+                    if viewer
+                        li.nav-item
+                            a.nav-link(href="/orders") Đơn hàng của tôi
+                        li.nav-item.ms-lg-2
+                            span.nav-link Xin chào, #{viewer.name}
+                        if viewer.role === 'admin'
+                            li.nav-item
+                                a#nav-admin.nav-link(href="/admin")
+                                    i.bi.bi-shield-lock.me-2(aria-hidden="true")
+                                    | Quản trị
+                        li.nav-item.ms-lg-2
+                            form(method="POST" action="/logout")
+                                button#nav-logout.btn.btn-outline-primary.rounded-pill.px-3(type="submit") Đăng xuất
+                    else
+                        li.nav-item
+                            a#nav-register.nav-link(href="/register") Đăng ký
+                        li.nav-item.ms-lg-2
+                            a#nav-login.btn.btn-outline-primary.rounded-pill.px-3(href="/login")
+                                i.bi.bi-person.me-2(aria-hidden="true")
+                                | Đăng nhập

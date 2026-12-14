@@ -1,0 +1,31 @@
+extends layout
+
+block content
+    - const account = typeof user !== 'undefined' && user ? user : null
+    .row.justify-content-center.py-4.py-md-5
+        .col-lg-8
+            .card.border-0.shadow-sm.rounded-4
+                .card-body.p-4.p-md-5
+                    p.text-primary.fw-semibold.mb-2 Lab09 · Tài khoản và phân quyền
+                    h1.mb-3 Chào mừng đến với LinhKien.vn
+                    p.text-secondary Đăng ký và đăng nhập để sử dụng tài khoản của bạn.
+                    if account
+                        dl.row.mt-4
+                            dt.col-sm-3 Họ tên
+                            dd.col-sm-9= account.name
+                            dt.col-sm-3 Email
+                            dd.col-sm-9.text-break= account.email
+                            dt.col-sm-3 Vai trò
+                            dd.col-sm-9= account.role === 'admin' ? 'Quản trị viên' : 'Người dùng'
+                        .d-flex.flex-wrap.gap-2.mt-3
+                            a#home-books.btn.btn-primary(href="/book") Xem sách
+                            if account.role === 'admin'
+                                a#home-admin.btn.btn-outline-primary(href="/admin") Mở trang quản trị
+                        if account.role !== 'admin'
+                            p.small.text-secondary.mt-3.mb-0 Tài khoản của bạn không có quyền truy cập trang quản trị.
+                    else
+                        .d-flex.flex-wrap.gap-2.mt-4
+                            a#home-register.btn.btn-primary(href="/register") Tạo tài khoản
+                            a#home-login.btn.btn-outline-primary(href="/login") Đăng nhập
+                        p.small.mt-4.mb-0
+                            a#home-admin-preview(href="/admin") Thử truy cập trang quản trị

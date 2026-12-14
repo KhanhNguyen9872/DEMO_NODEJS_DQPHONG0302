@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+    - const values = typeof old !== 'undefined' && old ? old : {}
+    - const formError = typeof error !== 'undefined' ? error : null
+    .row.justify-content-center.py-3.py-md-4
+        .col-md-8.col-lg-6
+            .card.border-0.shadow-sm.rounded-4
+                .card-body.p-4.p-md-5
+                    h1.h3.mb-2 Đăng ký tài khoản
+                    p.text-secondary.mb-4 Tạo tài khoản để bắt đầu sử dụng LinhKien.vn.
+                    if formError
+                        #register-error.alert.alert-danger(role="alert")= formError
+                    form#register-form(method="POST" action="/register")
+                        .mb-3
+                            label.form-label(for="register-name") Họ tên
+                            input#register-name.form-control(type="text" name="name" value=values.name required maxlength="80" autocomplete="name")
+                        .mb-3
+                            label.form-label(for="register-email") Email
+                            input#register-email.form-control(type="email" name="email" value=values.email required autocomplete="email")
+                        .mb-3
+                            label.form-label(for="register-password") Mật khẩu
+                            input#register-password.form-control(type="password" name="password" required minlength="8" autocomplete="new-password" aria-describedby="password-help")
+                            #password-help.form-text Tối thiểu 8 ký tự và tối đa 72 byte UTF-8. Ký tự tiếng Việt có thể chiếm nhiều byte.
+                        .mb-4
+                            label.form-label(for="register-confirm") Nhập lại mật khẩu
+                            input#register-confirm.form-control(type="password" name="confirm" required minlength="8" autocomplete="new-password")
+                        button#register-submit.btn.btn-primary.w-100(type="submit") Đăng ký
+                    p.text-center.small.mt-4.mb-0
+                        | Đã có tài khoản? 
+                        a#register-login(href="/login") Đăng nhập

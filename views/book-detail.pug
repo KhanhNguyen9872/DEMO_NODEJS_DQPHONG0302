@@ -1,0 +1,39 @@
+extends layout
+
+block content
+    .books-page
+        nav.mb-4(aria-label="Đường dẫn")
+            ol.breadcrumb
+                li.breadcrumb-item
+                    a#book-home-link(href="/") Trang chủ
+                li.breadcrumb-item
+                    a#book-list-link(href="/book") Sách
+                li.breadcrumb-item.active(aria-current="page")= book.title
+        article.book-detail(aria-labelledby="book-detail-title")
+            .book-detail-cover
+                img(src=book.image alt='Bìa sách ' + book.title width="360" height="480" decoding="async")
+            .book-detail-content
+                span.tag= book.category
+                h1#book-detail-title= book.title
+                p.book-detail-author= book.author
+                dl.book-detail-facts
+                    div
+                        dt Tác giả
+                        dd= book.author
+                    div
+                        dt Thể loại
+                        dd= book.category
+                    div
+                        dt Phiên bản
+                        dd= book.edition
+                section(aria-labelledby="book-description-heading")
+                    h2#book-description-heading Giới thiệu sách
+                    p.book-detail-description= book.description
+                .book-detail-actions
+                    a#book-source-link.btn.btn-primary(href=book.url target="_blank" rel="noopener noreferrer" aria-label='Mở nguồn sách ' + book.title + ' (tab mới)')
+                        | Mở nguồn sách
+                        i.bi.bi-box-arrow-up-right(aria-hidden="true")
+                    a#book-back-link.btn.btn-outline-secondary(href="/book")
+                        i.bi.bi-arrow-left(aria-hidden="true")
+                        | Danh sách sách
+                p.books-source-note Ảnh bìa và nội dung thuộc tác giả, nhà xuất bản. Nguồn sách mở trong tab mới.

@@ -1,0 +1,71 @@
+extends layout
+block style
+    style.
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-bottom: 15px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+        header p {
+            font-size: 18px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #299696;
+        }
+        ul {
+            line-height: 1.8;
+        }
+
+block content
+    header
+        img.avatar(src="/images/avatar1.png", alt="Ảnh đại diện Đặng Quốc Phong")
+
+        h1 Đặng Quốc Phong
+        p Giảng viên Công nghệ Thông tin
+
+    .container
+        .card
+            h2 Giới thiệu
+            p
+                | Xin chào! Tôi là 
+                strong Đặng Quốc Phong
+                | , hiện đang là giảng viên trong lĩnh vực Công nghệ Thông tin.
+
+            p
+                | Tôi yêu thích việc giảng dạy, nghiên cứu và ứng dụng công nghệ
+                | vào học tập, công việc và đời sống.
+
+        .card
+            h2 Lĩnh vực giảng dạy
+            ul
+                li Công nghệ Thông tin
+                li Lập trình và phát triển ứng dụng
+                li Công nghệ Web
+                li Cơ sở dữ liệu
+                li Trí tuệ nhân tạo
+                li Ứng dụng CNTT trong y khoa
+
+        .card
+            h2 Sở thích chuyên môn
+            p
+                | Tôi quan tâm đến Trí tuệ nhân tạo, Machine Learning,
+                | Generative AI và ứng dụng công nghệ trong giáo dục và y tế.
+
+        .card
+            h2 Liên hệ
+            p Email: your-email@example.com
+            p Website: https://example.com

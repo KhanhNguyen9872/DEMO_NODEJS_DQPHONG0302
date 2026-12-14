@@ -1,0 +1,23 @@
+extends layout
+
+include mixins/book-card
+
+block content
+    .books-page
+        header.books-intro
+            span.tag Tủ sách lập trình
+            h1 Mỗi trang sách, một điều mới.
+            p Tài liệu đồng hành cùng bạn trên hành trình học lập trình và xây dựng ứng dụng web.
+        section(aria-labelledby="books-heading")
+            .books-section-heading
+                h2#books-heading Danh sách sách
+                span.books-count #{books.length} cuốn sách
+            if books.length
+                .books-grid
+                    each book, index in books
+                        +bookCard(book, index)
+            else
+                .empty
+                    h3 Chưa có sách
+                    p.mb-0 Danh sách sách sẽ được cập nhật sớm.
+            p.books-source-note Ảnh bìa và nội dung sách thuộc tác giả, nhà xuất bản. Chọn “Xem chi tiết” để tìm hiểu thêm về từng sách.

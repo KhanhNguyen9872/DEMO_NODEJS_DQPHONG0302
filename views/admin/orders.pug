@@ -1,0 +1,37 @@
+extends ../layout
+
+block content
+  h1 Quản lý đơn hàng
+  a(href='/admin') Về trang quản trị
+  if orders.length
+    p.mt-3 Hiển thị tối đa 50 đơn hàng gần nhất.
+    .table-responsive
+      table.table
+        thead
+          tr
+            th(scope='col') Mã đơn
+            th(scope='col') Tổng tiền
+            th(scope='col') Trạng thái
+            th(scope='col') Cập nhật
+        tbody
+          each order in orders
+            - const nextStatuses = transitions[order.status] || []
+            tr
+              th(scope='row')= String(order._id)
+              td= order.total.toLocaleString('vi-VN') + ' đ'
+              td
+                span.badge-status(class=order.status)= labels[order.status] || order.status
+              td
+                if nextStatuses.length
+                  form(method='post', action='/admin/orders/' + order._id + '/status')
+                    input(type='hidden', name='from', value=order.status)
+                    label.visually-hidden(for='to-' + order._id) Bước tiếp theo
+                    select.form-select(id='to-' + order._id, name='to', required)
+                      option(value='', selected) Chọn bước
+                      each status in nextStatuses
+                        option(value=status)= labels[status]
+                    button.btn.btn-primary.btn-sm.mt-2(type='submit') Cập nhật
+                else
+                  span.text-secondary Kết thúc
+  else
+    p.mt-3 Chưa có đơn hàng.

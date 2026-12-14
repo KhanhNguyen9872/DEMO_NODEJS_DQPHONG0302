@@ -1,0 +1,52 @@
+extends layout
+
+block style
+    link(rel="stylesheet" href="/css/chat.css")
+
+block content
+    article.chat-app(aria-labelledby="chat-title")
+        header.chat-heading
+            span.chat-heading-icon(aria-hidden="true")
+                i.bi.bi-chat-dots
+            div
+                h1#chat-title Chat nhóm
+                p.chat-intro Trò chuyện với mọi người đang có mặt trong phòng.
+            .chat-art(aria-hidden="true")
+                span.chat-art-bubble.chat-art-bubble--light
+                    span
+                    span
+                    span
+                span.chat-art-bubble.chat-art-bubble--blue
+                    span
+                    span
+        form#join-form.chat-join
+            label.chat-label(for="username") Tên hiển thị
+            input#username.chat-input(type="text" name="username" maxlength="24" placeholder="Ví dụ: Minh" aria-describedby="username-hint" required)
+            p#username-hint.chat-hint Tên này sẽ hiện cạnh tin nhắn của bạn.
+            button#join-button.btn.btn-primary.chat-action(type="submit" disabled)
+                | Vào phòng
+                i.bi.bi-arrow-right(aria-hidden="true")
+            p#join-status.chat-hint.chat-join-status(role="status") Đang kết nối…
+        section#chat-panel.chat-panel(aria-label="Phòng chat" hidden)
+            .chat-room-bar
+                p#room-status.chat-room-status(role="status") Đang cập nhật số người…
+                button#leave-button.btn.btn-outline-secondary.chat-leave(type="button" disabled) Rời phòng
+            #chat-stream.chat-stream(role="log" aria-label="Tin nhắn trong phòng" tabindex="0")
+                ul#messages.chat-messages
+                .chat-empty
+                    span.chat-empty-icon(aria-hidden="true")
+                        i.bi.bi-chat-square-text
+                    p Chưa có tin nhắn
+                    p.chat-hint Gửi lời chào để bắt đầu cuộc trò chuyện.
+            form#chat-form.chat-composer
+                label.visually-hidden(for="chat-text") Tin nhắn
+                input#chat-text.chat-input(type="text" maxlength="500" placeholder="Nhập tin nhắn…" autocomplete="off" aria-describedby="chat-count" required)
+                button#send-button.btn.btn-primary.chat-action(type="submit" disabled)
+                    | Gửi
+                    i.bi.bi-send(aria-hidden="true")
+                .chat-composer-meta
+                    p#typing-status(role="status")
+                    p#chat-count 0/500 ký tự
+                p#chat-status.chat-send-status(role="status")
+    script(src="/socket.io/socket.io.js" defer)
+    script(src="/js/chat.js" defer)

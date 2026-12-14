@@ -1,0 +1,15 @@
+extends ../layout
+
+block content
+  h1.h3.mb-3 Xác nhận xóa user
+  p Bạn có chắc muốn xóa tài khoản sau không?
+  dl.row
+    dt.col-sm-3 Họ tên
+    dd.col-sm-9= target.name
+    dt.col-sm-3 Email
+    dd.col-sm-9= target.email
+  p.text-danger Tài khoản bị xóa sẽ không thể đăng nhập tiếp.
+
+  form(action='/admin/users/' + target._id + '/delete' method='post')
+    button.btn.btn-danger.me-2(type='submit') Xác nhận xóa
+    a.btn.btn-outline-secondary(href='/admin/users') Hủy

@@ -1,0 +1,26 @@
+extends layout
+
+block content
+    h1 Chi tiết đơn hàng
+    p Mã đơn: #{order._id}
+    p
+        | Trạng thái: 
+        span.badge-status(class=order.status)= labels[order.status] || order.status
+    p Địa chỉ: #{order.address}
+    .table-responsive
+        table.table
+            thead
+                tr
+                    th Sách
+                    th Giá lúc đặt
+                    th Số lượng
+                    th Thành tiền
+            tbody
+                each item in order.items
+                    tr
+                        td= item.title
+                        td #{item.unitPrice.toLocaleString('vi-VN')} đ
+                        td= item.qty
+                        td #{(item.unitPrice * item.qty).toLocaleString('vi-VN')} đ
+    p.fw-bold Tổng tiền: #{order.total.toLocaleString('vi-VN')} đ
+    a.btn.btn-outline-primary(href="/orders") Xem các đơn của tôi

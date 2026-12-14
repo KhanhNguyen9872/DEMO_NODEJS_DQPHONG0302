@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eloquent-javascript",
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "category": "JavaScript",
+    "edition": "Ấn bản 4",
+    "description": "Khám phá JavaScript từ nền tảng ngôn ngữ đến DOM, lập trình bất đồng bộ và Node.js qua các dự án thực hành.",
+    "url": "https://eloquentjavascript.net/",
+    "image": "https://eloquentjavascript.net/img/cover.jpg"
+  },
+  {
+    "id": "ydkjs-get-started",
+    "title": "You Don't Know JS Yet: Get Started",
+    "author": "Kyle Simpson",
+    "category": "JavaScript",
+    "edition": "Ấn bản 2",
+    "description": "Bắt đầu hành trình hiểu sâu JavaScript: làm quen với ngôn ngữ, các cơ chế cốt lõi và cách tư duy khi viết mã.",
+    "url": "https://github.com/getify/You-Dont-Know-JS/tree/2nd-ed/get-started",
+    "image": "https://raw.githubusercontent.com/getify/You-Dont-Know-JS/2nd-ed/get-started/images/cover.png"
+  },
+  {
+    "id": "ydkjs-scope-closures",
+    "title": "You Don't Know JS Yet: Scope & Closures",
+    "author": "Kyle Simpson",
+    "category": "JavaScript",
+    "edition": "Ấn bản 2",
+    "description": "Tìm hiểu phạm vi biến, lexical scope, closure và module để hiểu rõ cách JavaScript tổ chức và truy cập dữ liệu.",
+    "url": "https://github.com/getify/You-Dont-Know-JS/tree/2nd-ed/scope-closures",
+    "image": "https://raw.githubusercontent.com/getify/You-Dont-Know-JS/2nd-ed/scope-closures/images/cover.png"
+  },
+  {
+    "id": "pro-git",
+    "title": "Pro Git",
+    "author": "Scott Chacon & Ben Straub",
+    "category": "Git",
+    "edition": "Ấn bản 2",
+    "description": "Nắm vững quản lý phiên bản với Git, từ commit và nhánh đến làm việc nhóm, kho mã từ xa và các công cụ nâng cao.",
+    "url": "https://git-scm.com/book/en/v2",
+    "image": "https://git-scm.com/images/progit2.png"
+  },
+  {
+    "id": "clean-code",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Kỹ thuật phần mềm",
+    "edition": "Ấn bản 1",
+    "description": "Các nguyên tắc đặt tên, tổ chức hàm, xử lý lỗi và cải thiện chất lượng mã nguồn.",
+    "url": "https://openlibrary.org/isbn/9780132350884",
+    "image": "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg?default=false"
+  },
+  {
+    "id": "clean-coder",
+    "title": "The Clean Coder",
+    "author": "Robert C. Martin",
+    "category": "Kỹ thuật phần mềm",
+    "edition": "Ấn bản 1",
+    "description": "Thực hành tác phong nghề nghiệp, giao tiếp, ước lượng công việc và trách nhiệm của lập trình viên.",
+    "url": "https://openlibrary.org/isbn/9780137081073",
+    "image": "https://covers.openlibrary.org/b/isbn/9780137081073-L.jpg?default=false"
+  },
+  {
+    "id": "pragmatic-programmer",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt & David Thomas",
+    "category": "Kỹ thuật phần mềm",
+    "edition": "Ấn bản 1",
+    "description": "Những thói quen và phương pháp thực tế để phát triển phần mềm dễ bảo trì.",
+    "url": "https://openlibrary.org/isbn/9780201616224",
+    "image": "https://covers.openlibrary.org/b/isbn/9780201616224-L.jpg?default=false"
+  },
+  {
+    "id": "design-patterns",
+    "title": "Design Patterns",
+    "author": "Erich Gamma, Richard Helm, Ralph Johnson & John Vlissides",
+    "category": "Kiến trúc phần mềm",
+    "edition": "Ấn bản 1",
+    "description": "Các mẫu thiết kế hướng đối tượng giúp tổ chức và tái sử dụng cấu trúc phần mềm.",
+    "url": "https://openlibrary.org/isbn/9780201633610",
+    "image": "https://covers.openlibrary.org/b/isbn/9780201633610-L.jpg?default=false"
+  },
+  {
+    "id": "building-microservices",
+    "title": "Building Microservices",
+    "author": "Sam Newman",
+    "category": "Kiến trúc phần mềm",
+    "edition": "Ấn bản 1",
+    "description": "Tìm hiểu cách chia ứng dụng thành các dịch vụ nhỏ, giao tiếp giữa dịch vụ và vận hành hệ thống phân tán.",
+    "url": "https://openlibrary.org/isbn/9781491950357",
+    "image": "https://covers.openlibrary.org/b/isbn/9781491950357-L.jpg?default=false"
+  },
+  {
+    "id": "fluent-python",
+    "title": "Fluent Python",
+    "author": "Luciano Ramalho",
+    "category": "Python",
+    "edition": "Ấn bản 2",
+    "description": "Khai thác mô hình dữ liệu, cấu trúc dữ liệu, hàm và các tính năng nâng cao để viết Python hiệu quả.",
+    "url": "https://openlibrary.org/isbn/9781492056355",
+    "image": "https://covers.openlibrary.org/b/isbn/9781492056355-L.jpg?default=false"
+  },
+  {
+    "id": "practical-modern-javascript",
+    "title": "Practical Modern JavaScript",
+    "author": "Nicolás Bevacqua",
+    "category": "JavaScript",
+    "edition": "Ấn bản 1",
+    "description": "Tìm hiểu ES6, module, hàm và các tính năng JavaScript hiện đại qua ví dụ thực hành.",
+    "url": "https://openlibrary.org/isbn/9781491943533",
+    "image": "https://covers.openlibrary.org/b/isbn/9781491943533-L.jpg?default=false"
+  },
+  {
+    "id": "architecture-patterns-python",
+    "title": "Architecture Patterns with Python",
+    "author": "Harry Percival & Bob Gregory",
+    "category": "Kiến trúc phần mềm",
+    "edition": "Ấn bản 1",
+    "description": "Áp dụng các mẫu kiến trúc, mô hình miền và kiểm thử để tổ chức ứng dụng Python dễ bảo trì.",
+    "url": "https://openlibrary.org/isbn/9781492052203",
+    "image": "https://covers.openlibrary.org/b/isbn/9781492052203-L.jpg?default=false"
+  },
+  {
+    "id": "express-in-action",
+    "title": "Express in Action",
+    "author": "Evan Hahn",
+    "category": "Node.js",
+    "edition": "Ấn bản 1",
+    "description": "Tìm hiểu middleware, routing và cấu trúc ứng dụng web sử dụng Express.",
+    "url": "https://openlibrary.org/isbn/9781617292422",
+    "image": "https://covers.openlibrary.org/b/isbn/9781617292422-L.jpg?default=false"
+  },
+  {
+    "id": "programming-csharp",
+    "title": "Programming C# 8.0",
+    "author": "Ian Griffiths",
+    "category": "C#",
+    "edition": "Ấn bản 1",
+    "description": "Tìm hiểu ngôn ngữ C#, lập trình hướng đối tượng và các kỹ thuật xây dựng ứng dụng trên nền tảng .NET.",
+    "url": "https://openlibrary.org/isbn/9781492056812",
+    "image": "https://covers.openlibrary.org/b/isbn/9781492056812-L.jpg?default=false"
+  },
+  {
+    "id": "python-crash-course",
+    "title": "Python Crash Course",
+    "author": "Eric Matthes",
+    "category": "Python",
+    "edition": "Ấn bản 2",
+    "description": "Học Python từ cú pháp cơ bản đến các dự án trò chơi, trực quan hóa dữ liệu và ứng dụng web.",
+    "url": "https://openlibrary.org/isbn/9781593279288",
+    "image": "https://covers.openlibrary.org/b/isbn/9781593279288-L.jpg?default=false"
+  },
+  {
+    "id": "automate-boring-stuff",
+    "title": "Automate the Boring Stuff with Python",
+    "author": "Al Sweigart",
+    "category": "Python",
+    "edition": "Ấn bản 2",
+    "description": "Tự động hóa thao tác với tệp, bảng tính và các công việc lặp lại bằng Python.",
+    "url": "https://openlibrary.org/isbn/9781593279929",
+    "image": "https://covers.openlibrary.org/b/isbn/9781593279929-L.jpg?default=false"
+  },
+  {
+    "id": "refactoring",
+    "title": "Refactoring",
+    "author": "Martin Fowler",
+    "category": "Kỹ thuật phần mềm",
+    "edition": "Ấn bản 2",
+    "description": "Cải thiện cấu trúc chương trình theo từng bước nhỏ mà vẫn giữ nguyên hành vi bên ngoài.",
+    "url": "https://openlibrary.org/isbn/9780134757599",
+    "image": "https://covers.openlibrary.org/b/isbn/9780134757599-L.jpg?default=false"
+  },
+  {
+    "id": "designing-data-intensive-applications",
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "category": "Cơ sở dữ liệu",
+    "edition": "Ấn bản 1",
+    "description": "Các nền tảng thiết kế hệ thống dữ liệu, lưu trữ, sao chép và xử lý phân tán.",
+    "url": "https://openlibrary.org/isbn/9781449373320",
+    "image": "https://covers.openlibrary.org/b/isbn/9781449373320-L.jpg?default=false"
+  },
+  {
+    "id": "nodejs-in-action",
+    "title": "Node.js in Action",
+    "author": "Alex Young, Bradley Meck & Mike Cantelon",
+    "category": "Node.js",
+    "edition": "Ấn bản 2",
+    "description": "Thực hành xây dựng ứng dụng Node.js, lưu trữ dữ liệu, kiểm thử và triển khai.",
+    "url": "https://openlibrary.org/isbn/9781617292576",
+    "image": "https://covers.openlibrary.org/b/isbn/9781617292576-L.jpg?default=false"
+  },
+  {
+    "id": "programming-javascript-applications",
+    "title": "Programming JavaScript Applications",
+    "author": "Eric Elliott",
+    "category": "JavaScript",
+    "edition": "Ấn bản 1",
+    "description": "Tổ chức ứng dụng JavaScript bằng các thành phần tái sử dụng và kiến trúc web.",
+    "url": "https://openlibrary.org/isbn/9781491950296",
+    "image": "https://covers.openlibrary.org/b/isbn/9781491950296-L.jpg?default=false"
+  }
+]

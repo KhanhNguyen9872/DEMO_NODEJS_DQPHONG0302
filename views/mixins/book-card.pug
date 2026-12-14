@@ -1,0 +1,25 @@
+mixin bookCard(book, index = 0)
+    article.book-card(aria-labelledby='book-title-' + book._id)
+        .book-cover
+            img(src=book.image alt='Bìa sách ' + book.title width="240" height="320" loading=index < 2 ? 'eager' : 'lazy' decoding="async")
+        .book-body
+            .book-meta
+                span.tag= book.category
+                span= book.edition
+            h3.book-title(id='book-title-' + book._id)= book.title
+            p.book-author= book.author
+            p.book-description= book.description
+            - const hasPrice = Number.isSafeInteger(book.price) && book.price >= 0
+            if hasPrice
+                p.fw-bold #{book.price.toLocaleString('vi-VN')} đ
+                if typeof user !== 'undefined' && user
+                    form.mb-3(method="POST" action="/cart/add")
+                        input(type="hidden" name="bookId" value=book._id)
+                        button.btn.btn-primary(type="submit") Thêm vào giỏ
+                else
+                    a.btn.btn-outline-primary.mb-3(href="/login") Đăng nhập để mua
+            else
+                p.text-secondary Chưa có giá bán
+            a.book-link(id='book-link-' + book._id href='/book/' + encodeURIComponent(book._id) aria-label='Xem chi tiết sách ' + book.title)
+                | Xem chi tiết
+                i.bi.bi-arrow-right(aria-hidden="true")

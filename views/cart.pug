@@ -1,0 +1,46 @@
+extends layout
+
+block content
+    h1 Giỏ hàng
+    p
+        a(href="/book") Tiếp tục chọn sách
+        |  · 
+        a(href="/orders") Đơn hàng của tôi
+    if rows.length
+        .table-responsive
+            table.table.align-middle
+                thead
+                    tr
+                        th Sách
+                        th Đơn giá
+                        th Số lượng
+                        th Thành tiền
+                        th Thao tác
+                tbody
+                    each row in rows
+                        tr
+                            td= row.title
+                            td= row.price === null ? 'Chưa có giá' : row.price.toLocaleString('vi-VN') + ' đ'
+                            td
+                                form.d-flex.gap-2(method="POST" action="/cart/update")
+                                    input(type="hidden" name="bookId" value=row.bookId)
+                                    input.form-control(type="number" name="qty" value=row.qty min="1" max="10" step="1" required aria-label='Số lượng ' + row.title)
+                                    button.btn.btn-outline-primary(type="submit") Cập nhật
+                            td= row.subtotal === null ? 'Không thể đặt' : row.subtotal.toLocaleString('vi-VN') + ' đ'
+                            td
+                                form(method="POST" action="/cart/remove")
+                                    input(type="hidden" name="bookId" value=row.bookId)
+                                    button.btn.btn-outline-danger(type="submit") Xóa
+        p.fw-bold Tổng tiền hiện tại: #{total.toLocaleString('vi-VN')} đ
+        p Giá được kiểm tra lại từ MongoDB khi xác nhận đặt hàng.
+        if canCheckout
+            form(method="POST" action="/orders")
+                input(type="hidden" name="requestId" value=requestId)
+                input(type="hidden" name="items" value=itemsJSON)
+                label.form-label(for="address") Địa chỉ nhận sách
+                textarea#address.form-control.mb-3(name="address" minlength="5" maxlength="300" required)
+                button.btn.btn-primary(type="submit") Xác nhận đặt hàng
+        else
+            p.text-danger Xóa sách không còn bán hoặc kiểm tra lại giá trước khi đặt.
+    else
+        p Giỏ hàng đang trống. Chọn sách tại trang danh sách sách.

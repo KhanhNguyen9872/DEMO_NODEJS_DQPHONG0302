@@ -1,0 +1,42 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.h3.mb-0 Quản lý user
+    a.btn.btn-primary(href='/admin/users/new') Thêm user
+
+  if success
+    p.alert.alert-success(role='status')= success
+
+  .table-responsive
+    table.table.table-bordered.table-hover.align-middle
+      caption Danh sách tài khoản trong hệ thống
+      thead
+        tr
+          th(scope='col') STT
+          th(scope='col') Họ tên
+          th(scope='col') Email
+          th(scope='col') Vai trò
+          th(scope='col') Thao tác
+      tbody
+        each item, index in users
+          tr
+            td= index + 1
+            td= item.name
+            td= item.email
+            td= item.role
+            td
+              if item.role === 'user'
+                a.btn.btn-sm.btn-warning.me-2(
+                  href='/admin/users/' + item._id + '/edit'
+                ) Sửa
+                a.btn.btn-sm.btn-outline-danger(
+                  href='/admin/users/' + item._id + '/delete'
+                ) Xóa
+              else
+                span.text-secondary Chỉ xem
+        else
+          tr
+            td.text-center(colspan='5') Chưa có user.
+
+  a.btn.btn-outline-secondary(href='/admin') Về trang admin
